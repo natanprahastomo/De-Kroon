@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Situs Sedang Dalam Pemeliharaan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: rgba(18, 24, 43, .78);
+      --text: #f7f8ff;
+      --muted: #aab1c9;
+      --accent: #8b9cff;
+      --accent-2: #64d8cb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(91, 107, 220, .18), transparent 32rem),
+        radial-gradient(circle at 85% 80%, rgba(45, 180, 169, .12), transparent 30rem),
+        var(--bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .25;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    .card {
+      width: min(760px, 100%);
+      text-align: center;
+      padding: clamp(32px, 7vw, 72px);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 28px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 80px rgba(0,0,0,.38);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 28px;
+      color: #dfe3ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffd166;
+      box-shadow: 0 0 0 5px rgba(255,209,102,.12), 0 0 18px rgba(255,209,102,.7);
+    }
+
+    .icon {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(145deg, var(--accent), #606ed5);
+      box-shadow: 0 18px 40px rgba(96,110,213,.32);
+      transform: rotate(-3deg);
+    }
+
+    .icon svg { width: 43px; height: 43px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 8vw, 68px);
+      line-height: .95;
+      letter-spacing: -.045em;
+    }
+
+    .lead {
+      max-width: 560px;
+      margin: 22px auto 34px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: clamp(15px, 2vw, 17px);
+    }
+
+    .clock {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .clock-box {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 24px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .clock-label {
+      margin-bottom: 8px;
+      color: #858daa;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    #date {
+      font-size: clamp(16px, 2.5vw, 21px);
+      font-weight: 700;
+    }
+
+    #time {
+      color: var(--accent-2);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: clamp(27px, 5vw, 43px);
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .timezone {
+      margin-top: 16px;
+      color: #777f9b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 36px 22px; border-radius: 22px; }
+      .clock { grid-template-columns: 1fr; }
+      .clock-box { min-height: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="page-title">
+      <div class="status"><span class="status-dot"></span>Maintenance Mode</div>
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a4 4 0 0 0-5 5L3.6 17.4a2.1 2.1 0 0 0 3 3l6.1-6.1a4 4 0 0 0 5-5l-2.8 2.8-3-3 2.8-2.8Z"/>
+        </svg>
+      </div>
+      <h1 id="page-title">Sedang Dalam<br>Pemeliharaan</h1>
+      <p class="lead">Kami sedang melakukan peningkatan agar pengalaman Anda menjadi lebih baik. Situs akan segera kembali—terima kasih atas kesabarannya.</p>
+
+      <div class="clock" aria-live="polite">
+        <div class="clock-box">
+          <span class="clock-label">Hari ini</span>
+          <span id="date">Memuat tanggal...</span>
+        </div>
+        <div class="clock-box">
+          <span class="clock-label">Waktu lokal</span>
+          <span id="time">--:--:--</span>
+        </div>
+      </div>
+      <div class="timezone" id="timezone"></div>
+    </section>
+  </main>
+
+  <script>
+    const dateElement = document.getElementById("date");
+    const timeElement = document.getElementById("time");
+    const timezoneElement = document.getElementById("timezone");
+
+    const dateFormatter = new Intl.DateTimeFormat("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+    function updateClock() {
+      const now = new Date();
+      dateElement.textContent = dateFormatter.format(now);
+      timeElement.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
+        .map(value => String(value).padStart(2, "0"))
+        .join(":");
+
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      timezoneElement.textContent = zone ? `Zona waktu: ${zone}` : "";
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
